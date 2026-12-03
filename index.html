@@ -30,6 +30,64 @@
 .bottomnav{position:absolute;z-index:21;bottom:0;left:0;right:0;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(0deg,#06101e 35%,#06101e00);pointer-events:none}.bottomnav>*{pointer-events:auto}.navbtn{font-size:12px;padding:9px 16px}.navbtn:disabled{opacity:.3;cursor:not-allowed}.dots{display:flex;gap:6px;align-items:center}.dots button{width:5px;height:5px;border:0;border-radius:9px;background:#718197;padding:0}.dots button.active{width:22px;background:var(--gold)}
 .slide-count{font:11px 'DM Mono';color:#a8b6c6}.keyboard{color:#7d8da0;font-size:10px}
 @keyframes pulse{50%{transform:scale(1.06);filter:drop-shadow(0 0 75px #ffb65ba0)}}@keyframes moonFloat{50%{transform:translate(-18px,12px)}}@media(max-width:800px){.hero,.split,.model-wrap{grid-template-columns:1fr}.hero-art{height:260px;min-height:240px;grid-row:1}.hero{gap:6px}.hero-earth{width:115px}.sun-halo{width:210px}.orbit-ring{width:260px}.hero-moon{width:35px}.grid3,.grid4{grid-template-columns:1fr 1fr}.slide{padding-top:80px;padding-bottom:82px;gap:15px}.visual,.model{min-height:230px}.topbar{padding:0 15px}.topright{gap:7px}.topright button{padding:7px 9px}.bottomnav{padding:10px 14px}.dots{display:none}.types{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr}.quiz{grid-template-columns:1fr}.card{padding:15px}.title{font-size:clamp(32px,8vw,54px)}}@media(max-height:700px){.slide{padding-top:74px;padding-bottom:68px;gap:12px}.visual,.model{min-height:205px}.hero-art{height:310px}.card{padding:14px}.section-title{font-size:clamp(25px,3vw,38px)}}
+
+/* CINEMATIC UPGRADE: richer slide transitions and purposeful reveals */
+.slide{will-change:opacity,transform}
+.slide.active.enter-left{animation:enterFromLeft .82s cubic-bezier(.2,.8,.2,1) both}
+.slide.active.enter-right{animation:enterFromRight .82s cubic-bezier(.2,.8,.2,1) both}
+.slide.active.enter-up{animation:enterFromUp .82s cubic-bezier(.2,.8,.2,1) both}
+.slide.active.enter-zoom{animation:enterZoom .9s cubic-bezier(.16,1,.3,1) both}
+.slide.active>.eyebrow,.slide.active>.section-title,.slide.active>.title,.slide.active>.lead,.slide.active>.subtitle,.slide.active>.grid2,.slide.active>.grid3,.slide.active>.grid4,.slide.active>.split,.slide.active>.model-wrap,.slide.active>.timeline,.slide.active>.types,.slide.active>.compare,.slide.active>.note,.slide.active>.card,.slide.active>.quiz,.slide.active>.visual,.slide.active>.references,.slide.active>.footerline{animation:contentRise .72s cubic-bezier(.2,.8,.2,1) both}
+.slide.active>.eyebrow{animation-delay:.08s}
+.slide.active>.section-title,.slide.active>.title{animation-delay:.16s}
+.slide.active>.lead,.slide.active>.subtitle{animation-delay:.25s}
+.slide.active>.grid2,.slide.active>.grid3,.slide.active>.grid4,.slide.active>.split,.slide.active>.model-wrap,.slide.active>.timeline,.slide.active>.types,.slide.active>.compare,.slide.active>.quiz,.slide.active>.card,.slide.active>.visual{animation-delay:.34s}
+.slide.active .card,.slide.active .step,.slide.active .fact,.slide.active .type-card,.slide.active .q{animation:cardBloom .7s cubic-bezier(.2,.8,.2,1) both}
+.slide.active .card:nth-child(2),.slide.active .step:nth-child(2),.slide.active .fact:nth-child(2),.slide.active .type-card:nth-child(2),.slide.active .q:nth-child(2){animation-delay:.12s}
+.slide.active .card:nth-child(3),.slide.active .step:nth-child(3),.slide.active .fact:nth-child(3),.slide.active .type-card:nth-child(3),.slide.active .q:nth-child(3){animation-delay:.22s}
+.slide.active .card:nth-child(4),.slide.active .fact:nth-child(4),.slide.active .type-card:nth-child(4),.slide.active .q:nth-child(4){animation-delay:.32s}
+.visual,.model{position:relative}
+.visual:after,.model:after{content:"";position:absolute;inset:-60% -80%;pointer-events:none;background:linear-gradient(110deg,transparent 43%,#ffffff0c 50%,transparent 57%);transform:translateX(-65%);opacity:0}
+.slide.active .visual:after,.slide.active .model:after{animation:diagramSweep 1.5s .45s ease-out both}
+.hero{isolation:isolate}
+.hero:before{content:"";position:absolute;inset:-5%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 72% 48%,#e18b3822 0,transparent 32%),radial-gradient(ellipse at 16% 80%,#1e82b522 0,transparent 36%);animation:nebulaDrift 12s ease-in-out infinite alternate}
+.hero-copy .eyebrow{animation:heroText .9s .2s both}
+.hero-copy .title{animation:heroTitle 1.35s .42s cubic-bezier(.16,1,.3,1) both;text-shadow:0 12px 55px #0009}
+.hero-copy .subtitle{animation:heroText .9s .95s both}
+.hero-copy .hero-kicker{animation:heroText .9s 1.08s both}
+.hero-copy .cta{animation:ctaArrive 1s 1.25s cubic-bezier(.16,1,.3,1) both}
+.hero-copy .hint{animation:heroText .9s 1.45s both}
+.hero-art{perspective:900px;animation:heroArtArrive 1.5s .15s cubic-bezier(.16,1,.3,1) both}
+.hero-art:before{content:"";position:absolute;width:min(48vw,520px);aspect-ratio:1;border-radius:50%;border:1px solid #f2c87922;box-shadow:0 0 70px #e99b3b12,inset 0 0 80px #f2c8790a;animation:ringBreath 7s ease-in-out infinite}
+.hero-art:after{content:"";position:absolute;inset:8% -10%;background:linear-gradient(115deg,transparent 44%,#ffffff18 49%,#f2c87933 50%,transparent 56%);transform:translateX(-120%);animation:cosmicFlare 7s 1.4s ease-in-out infinite;pointer-events:none}
+.sun-halo{animation:pulse 5s ease-in-out infinite,solarCorona 14s linear infinite}
+.hero-moon{animation:moonTransit 9s cubic-bezier(.45,0,.55,1) infinite}
+.orbit-ring{animation:orbitTilt 18s linear infinite}
+.hero-earth{animation:earthBreath 7s ease-in-out infinite}
+.cta{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.cta:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#fff9 50%,transparent 75%);transform:translateX(-130%);animation:buttonShine 4s 2s ease-in-out infinite}
+.cta:hover{transform:translateY(-3px);box-shadow:0 14px 38px #f2c87955}
+@keyframes enterFromLeft{from{opacity:0;transform:translateX(-90px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes enterFromRight{from{opacity:0;transform:translateX(90px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes enterFromUp{from{opacity:0;transform:translateY(70px) scale(.98);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes enterZoom{from{opacity:0;transform:scale(.82);filter:blur(12px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes contentRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardBloom{from{opacity:0;transform:translateY(24px) scale(.96);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes diagramSweep{0%{opacity:0;transform:translateX(-65%)}25%{opacity:1}100%{opacity:0;transform:translateX(65%)}}
+@keyframes nebulaDrift{from{transform:translate3d(-1%,1%,0) scale(1)}to{transform:translate3d(2%,-2%,0) scale(1.06)}}
+@keyframes heroText{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes heroTitle{0%{opacity:0;transform:translateY(35px) scale(.94);filter:blur(12px);letter-spacing:.02em}100%{opacity:1;transform:none;filter:blur(0);letter-spacing:-.045em}}
+@keyframes heroArtArrive{from{opacity:0;transform:scale(.72) rotate(-9deg);filter:blur(10px)}to{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}}
+@keyframes ringBreath{50%{transform:scale(1.08) rotate(8deg);opacity:.45}}
+@keyframes cosmicFlare{0%,18%{transform:translateX(-120%);opacity:0}30%{opacity:1}52%,100%{transform:translateX(120%);opacity:0}}
+@keyframes moonTransit{0%,100%{transform:translate(-105px,52px) scale(.76)}50%{transform:translate(52px,-28px) scale(1.08)}}
+@keyframes solarCorona{to{filter:hue-rotate(16deg) drop-shadow(0 0 68px #ffb65b99)}}
+@keyframes orbitTilt{to{transform:rotate(342deg)}}
+@keyframes earthBreath{50%{box-shadow:inset -24px -14px 28px #020914,0 0 70px #3b9acb88}}
+@keyframes buttonShine{0%,35%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+@media(max-width:800px){.hero-art:before{width:270px}.hero-art:after{inset:5% -20%}}
+
 </style>
 </head>
 <body>
@@ -165,7 +223,7 @@
 (()=>{
 const slides=[...document.querySelectorAll('.slide')],progress=document.getElementById('progress'),count=document.getElementById('count'),dots=document.getElementById('dots'),prev=document.getElementById('prevBtn'),next=document.getElementById('nextBtn');let index=0;
 slides.forEach((s,i)=>{const b=document.createElement('button');b.title=s.dataset.title||('Trang '+(i+1));b.setAttribute('aria-label','Đi đến trang '+(i+1));b.addEventListener('click',()=>show(i));dots.appendChild(b)});
-function show(i){index=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,n)=>s.classList.toggle('active',n===index));[...dots.children].forEach((d,n)=>d.classList.toggle('active',n===index));prev.disabled=index===0;next.disabled=index===slides.length-1;count.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');progress.style.width=((index+1)/slides.length*100)+'%';}
+function show(i){const target=Math.max(0,Math.min(slides.length-1,i));if(target===index&&slides[index]?.classList.contains('active'))return;const direction=target>=index?'forward':'back';index=target;const motion=direction==='forward'?['enter-left','enter-up','enter-zoom','enter-right'][index%4]:['enter-right','enter-up','enter-zoom','enter-left'][index%4];slides.forEach((s,n)=>{s.classList.toggle('active',n===index);s.classList.remove('enter-left','enter-right','enter-up','enter-zoom')});const current=slides[index];current.classList.add(motion);current.addEventListener('animationend',()=>current.classList.remove(motion),{once:true});[...dots.children].forEach((d,n)=>d.classList.toggle('active',n===index));prev.disabled=index===0;next.disabled=index===slides.length-1;count.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');progress.style.width=((index+1)/slides.length*100)+'%';}
 prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(index+1)));
 document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(index+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}if(e.key.toLowerCase()==='f')toggleFull()});
 const full=document.getElementById('fullBtn');function toggleFull(){if(!document.fullscreenElement)document.getElementById('deck').requestFullscreen?.();else document.exitFullscreen?.()}full.addEventListener('click',toggleFull);
