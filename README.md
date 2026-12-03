@@ -1,11 +1,26 @@
 # Chuyên đề 6 – Vật lí 10
+## Nhật thực · Nguyệt thực · Thủy triều
 
-Website thuyết trình về Trái Đất, Mặt Trăng, nhật thực, nguyệt thực và khu vực thủy triều.
+Bài trình chiếu tương tác dạng slide toàn màn hình, được thiết kế để thuyết trình trước lớp.
 
-## Bật GitHub Pages
-1. Mở Settings → Pages.
-2. Chọn Deploy from a branch.
-3. Chọn nhánh main và thư mục /(root), nhấn Save.
+### Cách trình chiếu
+- Mở website GitHub Pages.
+- Nhấn **Toàn màn hình** ở góc trên bên phải.
+- Dùng phím **← / →** hoặc nút **Trước / Tiếp** để chuyển slide.
+- Nhấn **F** để bật/tắt toàn màn hình.
+- Ở slide mô phỏng nhật thực, kéo thanh trượt để thay đổi vị trí Mặt Trăng; có thể bật tự chuyển động và đặt lại.
 
-## Lưu ý về nội dung
-Phần thủy triều được để chờ bổ sung vì tài liệu Word hiện có chưa cung cấp nội dung chi tiết cho phần này.
+### Nội dung
+- Đặc điểm và chuyển động của Trái Đất – Mặt Trăng.
+- Độ nghiêng khoảng 5° của mặt phẳng quỹ đạo Mặt Trăng.
+- Điều kiện, phân loại và diễn biến nhật thực.
+- Điều kiện, phân loại và diễn biến nguyệt thực.
+- Nguyên nhân thủy triều, triều cường và triều kém.
+- So sánh, kết nối kiến thức và câu hỏi kiểm tra nhanh.
+
+### Nguồn tham khảo
+- NASA: https://science.nasa.gov/moon/eclipses/
+- NOAA: https://www.noaa.gov/education/resource-collections/ocean-coasts/tides
+- NOAA: https://oceanservice.noaa.gov/facts/springtide.html
+
+**Lưu ý khoa học:** Sơ đồ minh họa không theo tỉ lệ. Nhật thực/nguyệt thực thường trùng với kì triều cường do cấu hình gần thẳng hàng, nhưng việc che khuất ánh sáng không trực tiếp gây ra thủy triều.
