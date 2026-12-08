@@ -108,7 +108,7 @@
 .deck{overflow:hidden;background:radial-gradient(ellipse at 18% 25%,#173d5b 0,transparent 36%),radial-gradient(ellipse at 83% 78%,#34234c 0,transparent 35%),linear-gradient(135deg,#030914,#091a2b 48%,#071323)}
 .deck:before{opacity:.52;background-size:190px 170px,270px 230px,340px 280px,220px 190px,390px 330px;animation:starDrift 95s linear infinite}
 .deck:after{content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 30%,#1c7b9a26,transparent 30%),radial-gradient(ellipse at 75% 70%,#9a4a7924,transparent 32%),radial-gradient(ellipse at 55% 10%,#d18b3820,transparent 28%);filter:blur(25px);animation:nebulaFlow 28s ease-in-out infinite alternate}
-.space-pointer-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(360px circle at var(--pointer-x,50%) var(--pointer-y,50%),#79d8f012,transparent 72%);transition:background .18s}
+.space-pointer-glow{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 @keyframes starDrift{to{background-position:190px 170px,-270px 230px,340px -280px,-220px -190px,390px 330px}}
 @keyframes nebulaFlow{0%{transform:translate(-2%,1%) scale(1);filter:blur(25px) hue-rotate(0)}100%{transform:translate(2%,-2%) scale(1.13);filter:blur(34px) hue-rotate(28deg)}}
 .solar-system-experience{display:grid;gap:10px;margin-top:2px;min-height:0}
@@ -144,11 +144,12 @@
 
 /* SUBTLE COSMIC DETAILS + TIDE INTERACTION */
 .space-pointer-glow{z-index:0;background:radial-gradient(260px circle at var(--pointer-x,50%) var(--pointer-y,50%),#8de8ff18,transparent 70%),radial-gradient(70px circle at var(--pointer-x,50%) var(--pointer-y,50%),#f2c87910,transparent 78%);mix-blend-mode:screen}
-/* Soft cursor ripples: expanding water-like rings follow the pointer */
-.space-pointer-glow:before,.space-pointer-glow:after{content:"";position:absolute;left:var(--pointer-x,50%);top:var(--pointer-y,50%);width:clamp(150px,22vw,290px);aspect-ratio:1;border:1px solid #8de8ff35;border-radius:50%;transform:translate(-50%,-50%) scale(.12);opacity:0;pointer-events:none;box-shadow:inset 0 0 22px #8de8ff08,0 0 18px #8de8ff0b;animation:cursorWaterRipple 3.2s ease-out infinite}
-.space-pointer-glow:after{border-color:#f2c87930;animation-delay:1.6s;width:clamp(110px,17vw,220px)}
-@keyframes cursorWaterRipple{0%{transform:translate(-50%,-50%) scale(.12);opacity:0}12%{opacity:.72}72%{opacity:.24}100%{transform:translate(-50%,-50%) scale(1.18);opacity:0}}
-@media(prefers-reduced-motion:reduce){.space-pointer-glow:before,.space-pointer-glow:after{animation:none!important;opacity:0!important}}
+/* Realistic cursor-triggered water ripples: irregular rings expand and fade */
+.water-ripple{position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.3);background:repeating-radial-gradient(circle,transparent 0 7px,#9cecff65 8px 9px,transparent 10px 16px);filter:url(#water-ripple-distort) drop-shadow(0 0 5px #70d9ef24);animation:waterRippleSpread 1.9s cubic-bezier(.12,.55,.32,1) forwards}
+.water-ripple:after{content:"";position:absolute;inset:5px;border-radius:48% 52% 45% 55%;border:1px solid #e7faff38;transform:scale(.72);animation:waterRippleInner 1.9s ease-out forwards}
+@keyframes waterRippleSpread{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}10%{opacity:.72}58%{opacity:.38}100%{opacity:0;transform:translate(-50%,-50%) scale(12)}}
+@keyframes waterRippleInner{0%{transform:scale(.65) rotate(0)}100%{transform:scale(2.4) rotate(32deg)}}
+@media(prefers-reduced-motion:reduce){.water-ripple{display:none!important}}
 .meteor-layer{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .meteor{position:absolute;width:125px;height:2px;opacity:0;background:linear-gradient(90deg,transparent,#b9efff 72%,#fff);filter:drop-shadow(0 0 5px #8de8ff);transform:rotate(-28deg);animation:meteorFly 28s ease-out infinite}
 .meteor:after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 9px 3px #b9efff}
@@ -209,7 +210,7 @@
 </style>
 </head>
 <body>
-<div class="deck" id="deck"><div class="space-pointer-glow" aria-hidden="true"></div><div class="meteor-layer" aria-hidden="true"><i class="meteor m1"></i><i class="meteor m2"></i><i class="meteor m3"></i></div>
+<div class="deck" id="deck"><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><filter id="water-ripple-distort" x="-45%" y="-45%" width="190%" height="190%"><feTurbulence type="fractalNoise" baseFrequency=".035 .022" numOctaves="2" seed="8" result="waterNoise"/><feDisplacementMap in="SourceGraphic" in2="waterNoise" scale="13" xChannelSelector="R" yChannelSelector="G"/></filter></svg><div class="space-pointer-glow" aria-hidden="true"></div><div class="meteor-layer" aria-hidden="true"><i class="meteor m1"></i><i class="meteor m2"></i><i class="meteor m3"></i></div>
 <header class="topbar"><div class="brand">VẬT LÍ 10 <span style="color:#8294a8">/</span> CHUYÊN ĐỀ 06</div><div class="topright"><span>NHẬT THỰC · NGUYỆT THỰC · THỦY TRIỀU</span><button id="fullBtn" aria-label="Toàn màn hình">⛶ Toàn màn hình</button></div></header>
 <div class="progress"><span id="progress"></span></div>
 <main class="slides" id="slides">
@@ -496,7 +497,7 @@ document.querySelector('.sun-core')?.addEventListener('click',()=>{document.quer
 document.getElementById('earthBody')?.addEventListener('click',()=>{document.querySelectorAll('.solar-system-svg .selected').forEach(n=>n.classList.remove('selected'));document.getElementById('earthBody').classList.add('selected');systemInfo.textContent='Trái Đất vừa tự quay quanh trục (tạo ra ngày và đêm), vừa chuyển động quanh Mặt Trời (một vòng khoảng 365,25 ngày). Mặt Trăng là vệ tinh tự nhiên của Trái Đất.'});
 document.getElementById('moonBody')?.addEventListener('click',()=>{document.querySelectorAll('.solar-system-svg .selected').forEach(n=>n.classList.remove('selected'));document.getElementById('moonBody').classList.add('selected');systemInfo.textContent='Mặt Trăng chuyển động quanh Trái Đất. Một vòng quỹ đạo so với các sao nền mất khoảng 27,3 ngày; chu kì pha trăng khoảng 29,5 ngày.'});
 
-const pointerGlow=document.querySelector('.space-pointer-glow');document.getElementById('deck').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();pointerGlow.style.setProperty('--pointer-x',(e.clientX-r.left)+'px');pointerGlow.style.setProperty('--pointer-y',(e.clientY-r.top)+'px')});
+const pointerGlow=document.querySelector('.space-pointer-glow'),deck=document.getElementById('deck');let lastRippleAt=0,lastRippleX=-100,lastRippleY=-100;function makeWaterRipple(e){if(e.pointerType==='mouse'&&e.buttons!==0)return;const r=deck.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,now=performance.now();if(now-lastRippleAt<65||Math.hypot(x-lastRippleX,y-lastRippleY)<34)return;lastRippleAt=now;lastRippleX=x;lastRippleY=y;const wave=document.createElement('i');wave.className='water-ripple';wave.style.left=x+'px';wave.style.top=y+'px';pointerGlow.appendChild(wave);wave.addEventListener('animationend',()=>wave.remove(),{once:true});while(pointerGlow.children.length>9)pointerGlow.firstElementChild.remove()}deck.addEventListener('pointermove',makeWaterRipple,{passive:true});deck.addEventListener('pointerdown',e=>{lastRippleAt=0;lastRippleX=-100;lastRippleY=-100;makeWaterRipple(e)},{passive:true});
 
 
 const tideWater=document.getElementById('tideWater'),tideMoon=document.getElementById('tideMoon'),tideMoonName=document.getElementById('tideMoonName'),tidePhaseLabel=document.getElementById('tidePhaseLabel'),tideDiagramNote=document.getElementById('tideDiagramNote'),tideSimInfo=document.getElementById('tideSimInfo');
