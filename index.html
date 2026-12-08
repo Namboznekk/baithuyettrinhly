@@ -103,10 +103,48 @@
 .photo-tile:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 @media(max-width:800px){.photo-tile{height:220px}.photo-caption small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.photo-tile img,.photo-expand{transition:none}}
+
+/* DEEP SPACE EXPERIENCE + ORBITAL MOTION */
+.deck{overflow:hidden;background:radial-gradient(ellipse at 18% 25%,#173d5b 0,transparent 36%),radial-gradient(ellipse at 83% 78%,#34234c 0,transparent 35%),linear-gradient(135deg,#030914,#091a2b 48%,#071323)}
+.deck:before{opacity:.52;background-size:190px 170px,270px 230px,340px 280px,220px 190px,390px 330px;animation:starDrift 95s linear infinite}
+.deck:after{content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 30%,#1c7b9a26,transparent 30%),radial-gradient(ellipse at 75% 70%,#9a4a7924,transparent 32%),radial-gradient(ellipse at 55% 10%,#d18b3820,transparent 28%);filter:blur(25px);animation:nebulaFlow 28s ease-in-out infinite alternate}
+.space-pointer-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(360px circle at var(--pointer-x,50%) var(--pointer-y,50%),#79d8f012,transparent 72%);transition:background .18s}
+@keyframes starDrift{to{background-position:190px 170px,-270px 230px,340px -280px,-220px -190px,390px 330px}}
+@keyframes nebulaFlow{0%{transform:translate(-2%,1%) scale(1);filter:blur(25px) hue-rotate(0)}100%{transform:translate(2%,-2%) scale(1.13);filter:blur(34px) hue-rotate(28deg)}}
+.solar-system-experience{display:grid;gap:10px;margin-top:2px;min-height:0}
+.solar-system-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.solar-system-tip{font-size:11px;color:var(--muted)}
+.solar-system-stage{height:clamp(240px,37vh,360px);min-height:220px;position:relative;overflow:hidden;border:1px solid #7bd8e844;border-radius:22px;background:radial-gradient(ellipse at 50% 50%,#163753b8,#07111feF 68%);box-shadow:inset 0 0 65px #2b91b51b,0 16px 50px #0005;isolation:isolate}
+.solar-system-stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 14% 22%,#fff 99%,transparent),radial-gradient(2px 2px at 80% 35%,#b9edff 99%,transparent),radial-gradient(1px 1px at 64% 80%,#fff 99%,transparent),radial-gradient(1px 1px at 35% 65%,#fff 99%,transparent);background-size:180px 160px,250px 210px,220px 190px,300px 240px;opacity:.7;animation:starDrift 75s linear infinite;z-index:-1}
+.solar-nebula{position:absolute;width:45%;height:90%;border-radius:50%;filter:blur(35px);opacity:.18;pointer-events:none}
+.nebula-one{left:-8%;top:5%;background:#1b9bb9;animation:nebulaFlow 17s ease-in-out infinite alternate}
+.nebula-two{right:-8%;bottom:-30%;background:#a74d86;animation:nebulaFlow 23s ease-in-out infinite alternate-reverse}
+.solar-system-svg{width:100%;height:100%;position:relative;z-index:1;overflow:visible}
+.sun-rays{transform-origin:380px 215px;animation:sunRaySpin 24s linear infinite}
+.earth-surface-spin{transform-origin:0 0;animation:earthSpin 9s linear infinite}
+.moon-orbit-spin{transform-origin:0 0;animation:moonSpin 8s linear infinite}
+.sun-core{cursor:pointer;transform-origin:380px 215px;animation:sunPulse 4s ease-in-out infinite}
+.sun-core:focus{outline:none;filter:drop-shadow(0 0 16px #ffd27a)}
+.system-label{position:absolute;left:16px;bottom:12px;padding:7px 11px;border-radius:999px;background:#06101dc9;border:1px solid #ffffff25;color:#d7e8f3;font:10px 'DM Mono',monospace;backdrop-filter:blur(8px)}
+.solar-system-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.solar-system-controls label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}
+.solar-system-controls input{width:95px;accent-color:var(--gold)}
+.solar-system-controls b{color:var(--gold);font:11px 'DM Mono'}
+.solar-system-controls button{transition:transform .2s,border-color .2s,background .2s}
+.solar-system-controls button:hover{transform:translateY(-2px);border-color:var(--gold);background:#f2c87918}
+.solar-system-facts{display:flex;gap:15px;flex-wrap:wrap;color:#bdcddd;font-size:10px}
+.solar-system-facts span{display:flex;align-items:center;gap:6px}
+.solar-system-facts i{display:inline-block;width:8px;height:8px;border-radius:50%;box-shadow:0 0 10px currentColor}
+.sun-dot{background:#ffae4b;color:#ffae4b}.earth-dot{background:#55c7ed;color:#55c7ed}.moon-dot{background:#dce6f2;color:#dce6f2}
+.solar-system-info{padding:9px 13px;border-radius:12px;background:#7bd8e80d;border:1px solid #7bd8e822;color:#c9dce9;font-size:11px;line-height:1.5}
+@keyframes sunRaySpin{to{transform:rotate(360deg)}}@keyframes earthSpin{to{transform:rotate(360deg)}}@keyframes moonSpin{to{transform:rotate(360deg)}}@keyframes sunPulse{50%{filter:drop-shadow(0 0 20px #ffad4d99);transform:scale(1.025)}}
+@media(max-width:800px){.solar-system-stage{height:260px}.solar-system-controls{gap:7px}.solar-system-controls label{width:100%}.solar-system-controls input{flex:1}.solar-system-facts{gap:8px}}
+@media(max-height:760px){.solar-system-stage{height:clamp(205px,31vh,285px)}.solar-system-experience{gap:7px}.solar-system-info{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){.deck:before,.deck:after,.solar-system-stage:before,.solar-nebula,.sun-rays,.earth-surface-spin,.moon-orbit-spin,.sun-core{animation:none!important}}
+
 </style>
 </head>
 <body>
-<div class="deck" id="deck">
+<div class="deck" id="deck"><div class="space-pointer-glow" aria-hidden="true"></div>
 <header class="topbar"><div class="brand">VẬT LÍ 10 <span style="color:#8294a8">/</span> CHUYÊN ĐỀ 06</div><div class="topright"><span>NHẬT THỰC · NGUYỆT THỰC · THỦY TRIỀU</span><button id="fullBtn" aria-label="Toàn màn hình">⛶ Toàn màn hình</button></div></header>
 <div class="progress"><span id="progress"></span></div>
 <main class="slides" id="slides">
@@ -139,7 +177,49 @@
 <div class="card"><span class="tag">VỆ TINH</span><div class="metric">≈ 27,3</div><h3>Ngày một vòng quỹ đạo</h3><p>Mặt Trăng quay quanh Trái Đất; đồng thời cùng Trái Đất chuyển động quanh Mặt Trời.</p></div>
 </div>
 <div class="note">Lưu ý khi xem mô hình: khoảng cách và kích thước trong hình được phóng đại/thu nhỏ để dễ quan sát, không theo đúng tỉ lệ thực tế.</div>
-</section>
+
+<div class="solar-system-experience" id="solarSystemExperience">
+  <div class="solar-system-heading"><span class="tag">MÔ HÌNH CHUYỂN ĐỘNG 3D GIẢ LẬP</span><span class="solar-system-tip">Kéo thanh trượt hoặc nhấn chạy để xem Trái Đất chuyển động quanh Mặt Trời</span></div>
+  <div class="solar-system-stage">
+    <div class="solar-nebula nebula-one"></div><div class="solar-nebula nebula-two"></div>
+    <svg class="solar-system-svg" viewBox="0 0 760 430" role="img" aria-label="Mô hình Mặt Trời ở trung tâm, Trái Đất chuyển động quanh Mặt Trời và Mặt Trăng quay quanh Trái Đất">
+      <defs>
+        <radialGradient id="systemSun"><stop stop-color="#fffbd0"/><stop offset=".28" stop-color="#ffe18a"/><stop offset=".68" stop-color="#ff9c38"/><stop offset="1" stop-color="#e84b28"/></radialGradient>
+        <radialGradient id="systemEarth"><stop stop-color="#8ce7f4"/><stop offset=".48" stop-color="#2788c5"/><stop offset="1" stop-color="#071b43"/></radialGradient>
+        <radialGradient id="systemMoon"><stop stop-color="#fff"/><stop offset=".7" stop-color="#bfcbd7"/><stop offset="1" stop-color="#657487"/></radialGradient>
+        <filter id="sunGlow"><feGaussianBlur stdDeviation="13" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <clipPath id="earthClip"><circle r="31"/></clipPath>
+      </defs>
+      <ellipse cx="380" cy="215" rx="260" ry="145" fill="none" stroke="#8ddcf0" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 8"/>
+      <ellipse cx="380" cy="215" rx="260" ry="145" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="12"/>
+      <g class="sun-core" tabindex="0" role="button" aria-label="Mặt Trời"><circle cx="380" cy="215" r="58" fill="#ff9e42" opacity=".16"/><circle cx="380" cy="215" r="43" fill="url(#systemSun)" filter="url(#sunGlow)"/><g class="sun-rays" stroke="#ffd27a" stroke-width="3" stroke-linecap="round"><path d="M380 151v-13M380 292v-13M316 215h-13M457 215h-13M335 170l-10-10M435 270l-10-10M425 170l10-10M335 260l-10 10"/></g><text x="380" y="293" text-anchor="middle" fill="#ffe2a7" font-size="13" font-weight="700">MẶT TRỜI</text></g>
+      <g id="earthOrbit" transform="rotate(0 380 215)">
+        <g transform="translate(260 0)">
+          <circle r="49" fill="#42a9dc" opacity=".13"/>
+          <circle r="38" fill="none" stroke="#bceefa" stroke-opacity=".65" stroke-dasharray="3 5"/>
+          <g id="moonOrbit" class="moon-orbit-spin"><circle r="57" fill="none" stroke="#dce8f5" stroke-opacity=".45" stroke-dasharray="3 6"/><circle cx="57" cy="0" r="8" fill="url(#systemMoon)" stroke="#fff" stroke-opacity=".7"><title>Mặt Trăng</title></circle></g>
+          <circle r="31" fill="url(#systemEarth)"/>
+          <g class="earth-surface-spin" clip-path="url(#earthClip)" fill="#73c58a">
+            <path d="M-31-18l12-10 17 4 5 10-8 8-2 12-12 5-9-9-8-3zM4-3l12-8 14 8 5 14-11 7-3 15-13-4-5-14zM-4 24l9 4 3 11-9 7-8-9z"/>
+            <path d="M-48-35Q0-53 48-35" fill="none" stroke="#d9ffff" stroke-opacity=".55" stroke-width="3"/>
+          </g>
+          <path d="M-28-14Q-2-38 27-14" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="4" stroke-linecap="round"/>
+          <text y="53" text-anchor="middle" fill="#b9efff" font-size="13" font-weight="700">TRÁI ĐẤT</text>
+          <circle r="42" fill="none" stroke="#7bd8e8" stroke-opacity=".22"/>
+        </g>
+      </g>
+      <g fill="#fff"><circle cx="92" cy="75" r="1.5"/><circle cx="150" cy="325" r="1.3"/><circle cx="655" cy="83" r="1.7"/><circle cx="685" cy="335" r="1.2"/><circle cx="540" cy="40" r="1.2"/><circle cx="230" cy="50" r="1.1"/></g>
+    </svg>
+    <div class="system-label" id="systemLabel">Trái Đất đang ở vị trí 0° trên quỹ đạo</div>
+  </div>
+  <div class="solar-system-controls">
+    <button class="pillbtn" id="systemPlay">▶ Bắt đầu chuyển động</button><button class="pillbtn" id="systemReset">↺ Đặt lại</button>
+    <label>Tốc độ <input id="systemSpeed" type="range" min="1" max="5" value="2"><b id="systemSpeedValue">2×</b></label>
+    <label>Vị trí quỹ đạo <input id="systemAngle" type="range" min="0" max="359" value="0"><b id="systemAngleValue">0°</b></label>
+  </div>
+  <div class="solar-system-facts"><span><i class="sun-dot"></i>Mặt Trời: trung tâm mô hình</span><span><i class="earth-dot"></i>Trái Đất: quay quanh Mặt Trời</span><span><i class="moon-dot"></i>Mặt Trăng: quay quanh Trái Đất</span></div>
+  <div class="solar-system-info" id="systemInfo" aria-live="polite">Một vòng quỹ đạo của Trái Đất quanh Mặt Trời mất khoảng 365,25 ngày. Trái Đất đồng thời tự quay quanh trục và Mặt Trăng quay quanh Trái Đất.</div>
+</div></section>
 <section class="slide" data-title="Vì sao không có thực mỗi tháng?">
 <div class="eyebrow">04 / Mấu chốt của vấn đề</div><h2 class="section-title">Vì sao không phải tháng nào cũng có <span class="gold">nhật thực, nguyệt thực?</span></h2>
 <div class="split"><div><p class="lead">Mặt phẳng quỹ đạo Mặt Trăng nghiêng khoảng <b class="gold">5°</b> so với mặt phẳng quỹ đạo Trái Đất quanh Mặt Trời (mặt phẳng hoàng đạo).</p><div class="card" style="margin-top:15px"><h3>Điều đó có nghĩa là…</h3><p>Vào hầu hết các kì trăng non hoặc trăng tròn, Mặt Trăng đi hơi cao hơn hoặc thấp hơn đường thẳng nối Mặt Trời và Trái Đất. Bóng vì thế không rơi đúng vị trí cần thiết.</p></div><div class="note" style="margin-top:12px">Nhật thực/nguyệt thực chỉ có cơ hội xảy ra khi Mặt Trăng ở gần các nút quỹ đạo — nơi quỹ đạo của nó cắt mặt phẳng hoàng đạo.</div></div>
@@ -250,6 +330,14 @@ angle.addEventListener('input',updateSolar);document.getElementById('solarReset'
 document.querySelectorAll('.photo-tile').forEach(tile=>{tile.addEventListener('click',()=>{const detail=tile.parentElement.querySelector('.photo-detail');const open=tile.getAttribute('aria-expanded')==='true';tile.setAttribute('aria-expanded',String(!open));detail.hidden=open;const icon=tile.querySelector('.photo-expand');if(icon)icon.textContent=open?'＋':'−';});});
 document.querySelectorAll('.answers button').forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.q,ok=b.dataset.a==='1';document.querySelectorAll('.answers button[data-q="'+q+'"]').forEach(x=>{x.classList.remove('correct','wrong');x.disabled=false});b.classList.add(ok?'correct':'wrong');document.getElementById('fb'+q).textContent=ok?'Chính xác!':'Chưa đúng — hãy thử lại.';if(ok)document.querySelectorAll('.answers button[data-q="'+q+'"]').forEach(x=>x.disabled=true)}));
 show(0);
+
+const systemAngle=document.getElementById('systemAngle'),systemSpeed=document.getElementById('systemSpeed'),systemPlay=document.getElementById('systemPlay'),systemReset=document.getElementById('systemReset'),earthOrbit=document.getElementById('earthOrbit'),systemAngleValue=document.getElementById('systemAngleValue'),systemSpeedValue=document.getElementById('systemSpeedValue'),systemLabel=document.getElementById('systemLabel'),systemInfo=document.getElementById('systemInfo');let systemTimer=null,systemDegrees=0;
+function renderSystem(){const a=Number(systemAngle.value);systemDegrees=a;earthOrbit.setAttribute('transform','rotate('+a+' 380 215)');systemAngleValue.textContent=a+'°';systemLabel.textContent='Trái Đất đang ở vị trí '+a+'° trên quỹ đạo';systemInfo.textContent=a<90?'Trái Đất đang ở nửa trên bên phải quỹ đạo; Mặt Trăng vẫn quay quanh Trái Đất.':a<180?'Trái Đất đang đi xuống phía dưới quỹ đạo quanh Mặt Trời.':a<270?'Trái Đất đang ở nửa dưới quỹ đạo và tiếp tục chuyển động.':'Trái Đất đang đi lên phía trên, tiến gần vị trí bắt đầu một vòng mới.'}
+function stopSystem(){if(systemTimer)clearInterval(systemTimer);systemTimer=null;systemPlay.textContent='▶ Bắt đầu chuyển động'}
+systemAngle.addEventListener('input',()=>{renderSystem()});systemSpeed.addEventListener('input',()=>{systemSpeedValue.textContent=systemSpeed.value+'×';if(systemTimer){stopSystem();startSystem()}});function startSystem(){if(systemTimer)return;systemPlay.textContent='Ⅱ Tạm dừng';systemTimer=setInterval(()=>{systemAngle.value=(Number(systemAngle.value)+Number(systemSpeed.value))%360;renderSystem()},80)}
+systemPlay.addEventListener('click',()=>{if(systemTimer)stopSystem();else startSystem()});systemReset.addEventListener('click',()=>{stopSystem();systemAngle.value=0;systemSpeed.value=2;systemSpeedValue.textContent='2×';renderSystem()});renderSystem();
+const pointerGlow=document.querySelector('.space-pointer-glow');document.getElementById('deck').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();pointerGlow.style.setProperty('--pointer-x',(e.clientX-r.left)+'px');pointerGlow.style.setProperty('--pointer-y',(e.clientY-r.top)+'px')});
+
 })();
 </script>
 </body></html>
