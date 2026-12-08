@@ -141,6 +141,31 @@
 @media(max-height:760px){.solar-system-stage{height:clamp(205px,31vh,285px)}.solar-system-experience{gap:7px}.solar-system-info{padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){.deck:before,.deck:after,.solar-system-stage:before,.solar-nebula,.sun-rays,.earth-surface-spin,.moon-orbit-spin,.sun-core{animation:none!important}}
 
+
+/* SUBTLE COSMIC DETAILS + TIDE INTERACTION */
+.space-pointer-glow{z-index:0;background:radial-gradient(260px circle at var(--pointer-x,50%) var(--pointer-y,50%),#8de8ff18,transparent 70%),radial-gradient(70px circle at var(--pointer-x,50%) var(--pointer-y,50%),#f2c87910,transparent 78%);mix-blend-mode:screen}
+.meteor-layer{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.meteor{position:absolute;width:125px;height:2px;opacity:0;background:linear-gradient(90deg,transparent,#b9efff 72%,#fff);filter:drop-shadow(0 0 5px #8de8ff);transform:rotate(-28deg);animation:meteorFly 1.25s ease-out infinite}
+.meteor:after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 9px 3px #b9efff}
+.meteor.m1{top:15%;left:72%;animation-delay:2s}.meteor.m2{top:42%;left:18%;width:90px;animation-delay:13s;animation-duration:1.05s}.meteor.m3{top:8%;left:42%;width:105px;animation-delay:27s;animation-duration:1.4s}
+@keyframes meteorFly{0%,78%{opacity:0;transform:translate(0,0) rotate(-28deg)}80%{opacity:.9}100%{opacity:0;transform:translate(-230px,145px) rotate(-28deg)}}
+.pointer-spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#dffaff;box-shadow:0 0 9px 3px #8de8ff88;pointer-events:none;animation:pointerSpark .8s ease-out forwards}
+@keyframes pointerSpark{0%{opacity:0;transform:scale(.4)}25%{opacity:.8;transform:scale(1.2)}100%{opacity:0;transform:scale(.1)}}
+.tide-sim{border:1px solid #ffffff25;border-radius:22px;padding:13px;background:linear-gradient(145deg,#10263b,#081523);box-shadow:0 14px 40px #0004;min-width:0}
+.tide-sim-top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.tide-phase{font:11px 'DM Mono';color:var(--gold)}
+.tide-stage{position:relative;border-radius:15px;background:radial-gradient(ellipse at 50% 50%,#1b3b57,#081321 75%);overflow:hidden}
+.tide-stage svg{display:block;width:100%;height:auto;max-height:285px}
+.tide-level-label{display:flex;justify-content:space-between;padding:0 8px 8px;color:#aeeeff;font-size:10px}
+.tide-buttons{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.tide-buttons button{font-size:10px;padding:8px 10px}
+.tide-buttons button.active{background:#f2c87924;border-color:var(--gold);color:#ffe0a0}
+.tide-sim-info{min-height:60px;padding:10px 12px;border-radius:12px;background:#7bd8e812;border:1px solid #7bd8e82b;color:#d7e9f2;font-size:11px;line-height:1.6}
+.tide-footnote{font-size:9px;line-height:1.4;color:#8fa2b7;margin-top:7px}
+.tide-layout{grid-template-columns:.9fr 1.1fr;gap:18px}
+.tide-layout .facts{gap:8px}.tide-layout .fact{padding:10px 12px}
+@media(max-width:800px){.tide-layout{grid-template-columns:1fr}.tide-stage svg{max-height:220px}.tide-sim-info{min-height:0}}
+@media(prefers-reduced-motion:reduce){.meteor,.pointer-spark{display:none}}
 </style>
 </head>
 <body>
@@ -274,8 +299,31 @@
 </section>
 <section class="slide" data-title="Thủy triều là gì?">
 <div class="eyebrow">11 / Hiện tượng thứ ba</div><h2 class="section-title"><span class="cyan">Thủy triều</span> — nhịp lên xuống của đại dương</h2>
-<div class="split"><div><p class="lead">Thủy triều là sự dâng lên và hạ xuống có tính chu kì của mực nước biển, chủ yếu do lực gây triều của Mặt Trăng và Mặt Trời.</p><div class="facts"><div class="fact"><b>Mặt Trăng</b><span>Tác động chủ yếu do ở gần Trái Đất</span></div><div class="fact"><b>Mặt Trời</b><span>Cũng góp phần làm thay đổi biên độ triều</span></div><div class="fact"><b>Hai bầu phình</b><span>Mô hình đơn giản: vùng nước dâng ở hai phía Trái Đất</span></div><div class="fact"><b>Địa phương</b><span>Địa hình bờ biển và đáy biển làm triều khác nhau</span></div></div></div>
-<div class="visual"><svg viewBox="0 0 560 340" role="img" aria-label="Mô hình hai vùng nước triều phình ra ở hai phía Trái Đất"><defs><radialGradient id="tEarth"><stop stop-color="#4b9ec8"/><stop offset="1" stop-color="#102b4c"/></radialGradient></defs><ellipse cx="260" cy="170" rx="175" ry="94" fill="#7bd8e8" opacity=".24"/><circle cx="260" cy="170" r="75" fill="url(#tEarth)"/><path d="M227 122l32-12 23 17-10 24-29 6-22-17zM273 180l26-7 17 20-23 24-25-13z" fill="#79b77d"/><circle cx="490" cy="170" r="28" fill="#bfc8d0"/><path d="M416 170H450" stroke="#f2c879" stroke-width="2" stroke-dasharray="4 5"/><path d="M82 170H88" stroke="#7bd8e8" stroke-width="2"/><text x="260" y="285" text-anchor="middle" fill="#fff" font-size="13">TRÁI ĐẤT & VÙNG NƯỚC TRIỀU</text><text x="490" y="220" text-anchor="middle" fill="#fff" font-size="13">MẶT TRĂNG</text><text x="260" y="52" text-anchor="middle" fill="#7bd8e8" font-size="13">Hai vùng nước dâng (mô hình)</text></svg></div></div>
+<div class="split tide-layout"><div><p class="lead">Thủy triều là sự dâng lên và hạ xuống có tính chu kì của mực nước biển. Nguyên nhân chủ yếu là lực gây triều của Mặt Trăng; Mặt Trời cũng góp phần làm thay đổi biên độ triều.</p><div class="facts"><div class="fact"><b>Mặt Trăng</b><span>Ảnh hưởng lớn nhất vì ở gần Trái Đất.</span></div><div class="fact"><b>Mặt Trời</b><span>Cũng tạo lực gây triều và phối hợp với Mặt Trăng.</span></div><div class="fact"><b>Nước triều</b><span>Mô hình đơn giản có hai vùng nước dâng đối diện nhau.</span></div><div class="fact"><b>Bờ biển</b><span>Địa hình, độ sâu và hình dạng vịnh làm mực triều mỗi nơi khác nhau.</span></div></div><div class="note" style="margin-top:12px">Hãy bấm các trạng thái bên cạnh để xem vị trí Mặt Trăng làm thay đổi hình dạng vùng nước triều như thế nào.</div></div>
+<div class="tide-sim">
+  <div class="tide-sim-top"><span class="tag">MÔ PHỎNG TƯƠNG TÁC</span><span class="tide-phase" id="tidePhaseLabel">Trăng non · Triều cường</span></div>
+  <div class="tide-stage">
+    <svg viewBox="0 0 560 330" role="img" aria-label="Mô hình vùng nước triều quanh Trái Đất và vị trí Mặt Trăng">
+      <defs><radialGradient id="tideEarthBlue"><stop stop-color="#65c9e5"/><stop offset=".68" stop-color="#2876ae"/><stop offset="1" stop-color="#102b4c"/></radialGradient><radialGradient id="tideMoonSilver"><stop stop-color="#fff"/><stop offset=".72" stop-color="#c4cfda"/><stop offset="1" stop-color="#657487"/></radialGradient></defs>
+      <path d="M25 165H535" stroke="#ffffff22" stroke-dasharray="3 7"/>
+      <ellipse id="tideWater" cx="260" cy="165" rx="178" ry="92" fill="#65d9ef" opacity=".27" stroke="#8cecff" stroke-width="2"/>
+      <circle cx="260" cy="165" r="65" fill="url(#tideEarthBlue)" stroke="#9be9f5" stroke-opacity=".7" stroke-width="2"/>
+      <path d="M226 128l24-15 21 7 10 20-17 13-21-4-18 12-12-15zM271 177l24-10 20 17-13 24-21-3-15-13z" fill="#78bd86"/>
+      <path d="M211 165a49 49 0 0 0 98 0" fill="none" stroke="#d7f8ff" stroke-opacity=".35" stroke-width="2"/>
+      <g id="tideMoonGroup"><circle id="tideMoon" cx="455" cy="165" r="23" fill="url(#tideMoonSilver)" stroke="#fff" stroke-opacity=".7"/><text id="tideMoonName" x="455" y="207" fill="#e8edf5" font-size="12" text-anchor="middle">MẶT TRĂNG</text></g>
+      <circle cx="48" cy="165" r="18" fill="#ffb34d"/><path d="M48 139v-9M48 200v-9M22 165h-9M83 165h-9M30 147l-7-7M73 190l-7-7M66 147l7-7" stroke="#ffd58b" stroke-width="3" stroke-linecap="round"/>
+      <text x="48" y="205" fill="#ffd58b" font-size="11" text-anchor="middle">MẶT TRỜI</text>
+      <path d="M260 65V35M260 265v30" stroke="#8cecff" stroke-width="2" stroke-dasharray="4 5" opacity=".7"/>
+      <text x="260" y="20" fill="#aeeeff" font-size="11" text-anchor="middle">Vùng triều lên</text>
+      <text x="260" y="316" fill="#aeeeff" font-size="11" text-anchor="middle">Vùng triều lên đối diện</text>
+      <text id="tideDiagramNote" x="280" y="250" fill="#d8e7f3" font-size="11">Biên độ triều lớn hơn</text>
+    </svg>
+    <div class="tide-level-label"><span>▲ Nước triều lên</span><span>▼ Nước triều xuống</span></div>
+  </div>
+  <div class="tide-buttons"><button class="pillbtn active" data-tide="spring">Trăng non / trăng tròn</button><button class="pillbtn" data-tide="neap">Thượng huyền / hạ huyền</button></div>
+  <div class="tide-sim-info" id="tideSimInfo" aria-live="polite">Mặt Trời – Trái Đất – Mặt Trăng gần thẳng hàng. Tác động gây triều kết hợp, làm biên độ triều lớn hơn: nước lên cao hơn và xuống thấp hơn.</div>
+  <div class="tide-footnote">Sơ đồ phóng đại để dễ quan sát; thực tế mực triều còn phụ thuộc địa hình và vị trí địa lí.</div>
+</div></div>
 </section>
 <section class="slide" data-title="Triều cường và triều kém">
 <div class="eyebrow">12 / Tác động kết hợp</div><h2 class="section-title">Khi lực gây triều <span class="gold">kết hợp hoặc lệch nhau</span></h2>
@@ -332,7 +380,7 @@ document.querySelectorAll('.answers button').forEach(b=>b.addEventListener('clic
 show(0);
 
 const systemAngle=document.getElementById('systemAngle'),systemSpeed=document.getElementById('systemSpeed'),systemPlay=document.getElementById('systemPlay'),systemReset=document.getElementById('systemReset'),earthOrbit=document.getElementById('earthOrbit'),systemAngleValue=document.getElementById('systemAngleValue'),systemSpeedValue=document.getElementById('systemSpeedValue'),systemLabel=document.getElementById('systemLabel'),systemInfo=document.getElementById('systemInfo');let systemTimer=null,systemDegrees=0;
-function renderSystem(){const a=Number(systemAngle.value);systemDegrees=a;earthOrbit.setAttribute('transform','rotate('+a+' 380 215)');systemAngleValue.textContent=a+'°';systemLabel.textContent='Trái Đất đang ở vị trí '+a+'° trên quỹ đạo';systemInfo.textContent=a<90?'Trái Đất đang ở nửa trên bên phải quỹ đạo; Mặt Trăng vẫn quay quanh Trái Đất.':a<180?'Trái Đất đang đi xuống phía dưới quỹ đạo quanh Mặt Trời.':a<270?'Trái Đất đang ở nửa dưới quỹ đạo và tiếp tục chuyển động.':'Trái Đất đang đi lên phía trên, tiến gần vị trí bắt đầu một vòng mới.'}
+function renderSystem(){const a=Number(systemAngle.value);systemDegrees=a;const rad=a*Math.PI/180,x=380+260*Math.cos(rad),y=215+145*Math.sin(rad);earthOrbit.setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+')');systemAngleValue.textContent=a+'°';const quarter=Math.floor(((a+45)%360)/90);const elapsed=[0,3,6,9][quarter];systemLabel.textContent='Vị trí '+a+'° · khoảng '+elapsed+' tháng kể từ mốc đầu';systemInfo.textContent=a<45||a>=315?'Mốc đầu của mô hình: Trái Đất ở phía bên phải Mặt Trời. Khi chạy, vị trí của Trái Đất thay đổi liên tục dọc theo quỹ đạo elip.':a<135?'Khoảng 1/4 vòng quỹ đạo (~3 tháng): Trái Đất đã đi đến vùng phía dưới mô hình.':a<225?'Khoảng nửa vòng quỹ đạo (~6 tháng): Trái Đất ở phía đối diện Mặt Trời so với mốc đầu.':a<315?'Khoảng 3/4 vòng quỹ đạo (~9 tháng): Trái Đất tiếp tục đi lên phía trên mô hình.':'Trái Đất hoàn tất gần một vòng quỹ đạo quanh Mặt Trời.'}
 function stopSystem(){if(systemTimer)clearInterval(systemTimer);systemTimer=null;systemPlay.textContent='▶ Bắt đầu chuyển động'}
 systemAngle.addEventListener('input',()=>{renderSystem()});systemSpeed.addEventListener('input',()=>{systemSpeedValue.textContent=systemSpeed.value+'×';if(systemTimer){stopSystem();startSystem()}});function startSystem(){if(systemTimer)return;systemPlay.textContent='Ⅱ Tạm dừng';systemTimer=setInterval(()=>{systemAngle.value=(Number(systemAngle.value)+Number(systemSpeed.value))%360;renderSystem()},80)}
 systemPlay.addEventListener('click',()=>{if(systemTimer)stopSystem();else startSystem()});systemReset.addEventListener('click',()=>{stopSystem();systemAngle.value=0;systemSpeed.value=2;systemSpeedValue.textContent='2×';renderSystem()});renderSystem();
@@ -342,6 +390,12 @@ document.getElementById('earthBody')?.addEventListener('click',()=>{document.que
 document.getElementById('moonBody')?.addEventListener('click',()=>{document.querySelectorAll('.solar-system-svg .selected').forEach(n=>n.classList.remove('selected'));document.getElementById('moonBody').classList.add('selected');systemInfo.textContent='Mặt Trăng chuyển động quanh Trái Đất. Một vòng quỹ đạo so với các sao nền mất khoảng 27,3 ngày; chu kì pha trăng khoảng 29,5 ngày.'});
 
 const pointerGlow=document.querySelector('.space-pointer-glow');document.getElementById('deck').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();pointerGlow.style.setProperty('--pointer-x',(e.clientX-r.left)+'px');pointerGlow.style.setProperty('--pointer-y',(e.clientY-r.top)+'px')});
+
+
+const tideWater=document.getElementById('tideWater'),tideMoon=document.getElementById('tideMoon'),tideMoonName=document.getElementById('tideMoonName'),tidePhaseLabel=document.getElementById('tidePhaseLabel'),tideDiagramNote=document.getElementById('tideDiagramNote'),tideSimInfo=document.getElementById('tideSimInfo');
+function setTide(mode){const spring=mode==='spring';tideWater.setAttribute('rx',spring?'178':'139');tideWater.setAttribute('ry',spring?'92':'108');tideWater.setAttribute('opacity',spring?'.3':'.22');tideMoon.setAttribute('cx',spring?'455':'260');tideMoon.setAttribute('cy',spring?'165':'40');tideMoonName.setAttribute('x',spring?'455':'260');tideMoonName.setAttribute('y',spring?'207':'13');tideMoonName.textContent=spring?'MẶT TRĂNG':'MẶT TRĂNG';tidePhaseLabel.textContent=spring?'Trăng non / trăng tròn · Triều cường':'Thượng huyền / hạ huyền · Triều kém';tideDiagramNote.textContent=spring?'Biên độ triều lớn hơn':'Biên độ triều nhỏ hơn';tideSimInfo.textContent=spring?'Mặt Trời – Trái Đất – Mặt Trăng gần thẳng hàng. Tác động gây triều kết hợp, làm biên độ triều lớn hơn: nước lên cao hơn và xuống thấp hơn.':'Mặt Trăng và Mặt Trời tạo góc gần vuông khi nhìn từ Trái Đất. Tác động gây triều phần nào triệt giảm nhau, nên chênh lệch giữa lúc nước lên và xuống nhỏ hơn.';document.querySelectorAll('[data-tide]').forEach(b=>b.classList.toggle('active',b.dataset.tide===mode))}
+document.querySelectorAll('[data-tide]').forEach(b=>b.addEventListener('click',()=>setTide(b.dataset.tide)));setTide('spring');
+let lastSpark=0;document.getElementById('deck').addEventListener('pointermove',e=>{const now=Date.now();if(now-lastSpark<95)return;lastSpark=now;const r=e.currentTarget.getBoundingClientRect(),spark=document.createElement('i');spark.className='pointer-spark';spark.style.left=(e.clientX-r.left)+'px';spark.style.top=(e.clientY-r.top)+'px';e.currentTarget.appendChild(spark);setTimeout(()=>spark.remove(),850)});
 
 })();
 </script>
