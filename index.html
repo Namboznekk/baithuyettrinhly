@@ -145,10 +145,10 @@
 /* SUBTLE COSMIC DETAILS + TIDE INTERACTION */
 .space-pointer-glow{z-index:0;background:radial-gradient(260px circle at var(--pointer-x,50%) var(--pointer-y,50%),#8de8ff18,transparent 70%),radial-gradient(70px circle at var(--pointer-x,50%) var(--pointer-y,50%),#f2c87910,transparent 78%);mix-blend-mode:screen}
 .meteor-layer{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.meteor{position:absolute;width:125px;height:2px;opacity:0;background:linear-gradient(90deg,transparent,#b9efff 72%,#fff);filter:drop-shadow(0 0 5px #8de8ff);transform:rotate(-28deg);animation:meteorFly 1.25s ease-out infinite}
+.meteor{position:absolute;width:125px;height:2px;opacity:0;background:linear-gradient(90deg,transparent,#b9efff 72%,#fff);filter:drop-shadow(0 0 5px #8de8ff);transform:rotate(-28deg);animation:meteorFly 28s ease-out infinite}
 .meteor:after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 9px 3px #b9efff}
-.meteor.m1{top:15%;left:72%;animation-delay:2s}.meteor.m2{top:42%;left:18%;width:90px;animation-delay:13s;animation-duration:1.05s}.meteor.m3{top:8%;left:42%;width:105px;animation-delay:27s;animation-duration:1.4s}
-@keyframes meteorFly{0%,78%{opacity:0;transform:translate(0,0) rotate(-28deg)}80%{opacity:.9}100%{opacity:0;transform:translate(-230px,145px) rotate(-28deg)}}
+.meteor.m1{top:15%;left:72%;animation-delay:2s}.meteor.m2{top:42%;left:18%;width:90px;animation-delay:11s;animation-duration:34s}.meteor.m3{top:8%;left:42%;width:105px;animation-delay:19s;animation-duration:41s}
+@keyframes meteorFly{0%,90%{opacity:0;transform:translate(0,0) rotate(-28deg)}92%{opacity:.9}100%{opacity:0;transform:translate(-230px,145px) rotate(-28deg)}}
 .pointer-spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#dffaff;box-shadow:0 0 9px 3px #8de8ff88;pointer-events:none;animation:pointerSpark .8s ease-out forwards}
 @keyframes pointerSpark{0%{opacity:0;transform:scale(.4)}25%{opacity:.8;transform:scale(1.2)}100%{opacity:0;transform:scale(.1)}}
 .tide-sim{border:1px solid #ffffff25;border-radius:22px;padding:13px;background:linear-gradient(145deg,#10263b,#081523);box-shadow:0 14px 40px #0004;min-width:0}
@@ -169,7 +169,7 @@
 </style>
 </head>
 <body>
-<div class="deck" id="deck"><div class="space-pointer-glow" aria-hidden="true"></div>
+<div class="deck" id="deck"><div class="space-pointer-glow" aria-hidden="true"></div><div class="meteor-layer" aria-hidden="true"><i class="meteor m1"></i><i class="meteor m2"></i><i class="meteor m3"></i></div>
 <header class="topbar"><div class="brand">VẬT LÍ 10 <span style="color:#8294a8">/</span> CHUYÊN ĐỀ 06</div><div class="topright"><span>NHẬT THỰC · NGUYỆT THỰC · THỦY TRIỀU</span><button id="fullBtn" aria-label="Toàn màn hình">⛶ Toàn màn hình</button></div></header>
 <div class="progress"><span id="progress"></span></div>
 <main class="slides" id="slides">
@@ -218,8 +218,8 @@
       <ellipse cx="380" cy="215" rx="260" ry="145" fill="none" stroke="#8ddcf0" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 8"/>
       <ellipse cx="380" cy="215" rx="260" ry="145" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="12"/>
       <g class="sun-core" tabindex="0" role="button" aria-label="Mặt Trời"><circle cx="380" cy="215" r="58" fill="#ff9e42" opacity=".16"/><circle cx="380" cy="215" r="43" fill="url(#systemSun)" filter="url(#sunGlow)"/><g class="sun-rays" stroke="#ffd27a" stroke-width="3" stroke-linecap="round"><path d="M380 151v-13M380 292v-13M316 215h-13M457 215h-13M335 170l-10-10M435 270l-10-10M425 170l10-10M335 260l-10 10"/></g><text x="380" y="293" text-anchor="middle" fill="#ffe2a7" font-size="13" font-weight="700">MẶT TRỜI</text></g>
-      <g id="earthOrbit" transform="rotate(0 380 215)">
-        <g transform="translate(260 0)">
+      <g id="earthOrbit" transform="translate(640 215)">
+        <g>
           <circle r="49" fill="#42a9dc" opacity=".13"/>
           <circle r="38" fill="none" stroke="#bceefa" stroke-opacity=".65" stroke-dasharray="3 5"/>
           <g id="moonOrbit" class="moon-orbit-spin"><circle r="57" fill="none" stroke="#dce8f5" stroke-opacity=".45" stroke-dasharray="3 6"/><circle id="moonBody" cx="57" cy="0" r="8" fill="url(#systemMoon)" stroke="#fff" stroke-opacity=".7" tabindex="0" role="button"><title>Mặt Trăng</title></circle></g>
