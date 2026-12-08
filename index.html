@@ -144,6 +144,11 @@
 
 /* SUBTLE COSMIC DETAILS + TIDE INTERACTION */
 .space-pointer-glow{z-index:0;background:radial-gradient(260px circle at var(--pointer-x,50%) var(--pointer-y,50%),#8de8ff18,transparent 70%),radial-gradient(70px circle at var(--pointer-x,50%) var(--pointer-y,50%),#f2c87910,transparent 78%);mix-blend-mode:screen}
+/* Soft cursor ripples: expanding water-like rings follow the pointer */
+.space-pointer-glow:before,.space-pointer-glow:after{content:"";position:absolute;left:var(--pointer-x,50%);top:var(--pointer-y,50%);width:clamp(150px,22vw,290px);aspect-ratio:1;border:1px solid #8de8ff35;border-radius:50%;transform:translate(-50%,-50%) scale(.12);opacity:0;pointer-events:none;box-shadow:inset 0 0 22px #8de8ff08,0 0 18px #8de8ff0b;animation:cursorWaterRipple 3.2s ease-out infinite}
+.space-pointer-glow:after{border-color:#f2c87930;animation-delay:1.6s;width:clamp(110px,17vw,220px)}
+@keyframes cursorWaterRipple{0%{transform:translate(-50%,-50%) scale(.12);opacity:0}12%{opacity:.72}72%{opacity:.24}100%{transform:translate(-50%,-50%) scale(1.18);opacity:0}}
+@media(prefers-reduced-motion:reduce){.space-pointer-glow:before,.space-pointer-glow:after{animation:none!important;opacity:0!important}}
 .meteor-layer{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .meteor{position:absolute;width:125px;height:2px;opacity:0;background:linear-gradient(90deg,transparent,#b9efff 72%,#fff);filter:drop-shadow(0 0 5px #8de8ff);transform:rotate(-28deg);animation:meteorFly 28s ease-out infinite}
 .meteor:after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 9px 3px #b9efff}
