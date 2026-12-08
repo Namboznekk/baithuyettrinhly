@@ -166,6 +166,38 @@
 .tide-layout .facts{gap:8px}.tide-layout .fact{padding:10px 12px}
 @media(max-width:800px){.tide-layout{grid-template-columns:1fr}.tide-stage svg{max-height:220px}.tide-sim-info{min-height:0}}
 @media(prefers-reduced-motion:reduce){.meteor,.pointer-spark{display:none}}
+
+/* HERO ORBIT FIX + PERFORMANCE: one clear orbit, lightweight motion */
+.hero-art{contain:layout paint;isolation:isolate}
+.hero-art:before,.hero-art:after{display:none!important}
+.hero-art .sun-halo{width:min(23vw,230px);filter:drop-shadow(0 0 22px #ffb65b55);animation:none}
+.hero-art .orbit-ring{width:min(39vw,420px);height:min(39vw,420px);border:1px solid #ffffff42;transform:rotate(-18deg);animation:none}
+.hero-art .orbit-ring:after{display:none}
+.hero-earth-orbit{position:absolute;width:min(39vw,420px);height:min(39vw,420px);border-radius:50%;animation:heroEarthOrbit 22s linear infinite;transform-origin:50% 50%;will-change:transform}
+.hero-earth{position:absolute;top:0;left:50%;right:auto;bottom:auto;width:min(8vw,76px);min-width:48px;transform:translate(-50%,-50%);overflow:visible;animation:none;box-shadow:inset -12px -8px 16px #020914,0 0 20px #3b9acb55}
+.hero-earth:before{inset:12% 22%;border-radius:50%;clip-path:polygon(15% 0,55% 8%,70% 27%,95% 35%,76% 57%,82% 75%,50% 100%,38% 70%,12% 65%,0 35%)}
+.hero-moon-orbit{position:absolute;inset:-17px;border:1px solid #ffffff45;border-radius:50%;animation:heroMoonOrbit 5s linear infinite}
+.hero-moon{top:-5px;left:50%;right:auto;width:15px;transform:translateX(-50%);animation:none;box-shadow:0 0 10px #fff8}
+.hero-orbit-label{position:absolute;bottom:5%;font:10px 'DM Mono',monospace;letter-spacing:.16em;color:#a8bdcf}
+@keyframes heroEarthOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes heroMoonOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+/* Remove expensive blur/filter and repeated particle work that caused stutter */
+.slide{will-change:auto}
+.slide.active.enter-left,.slide.active.enter-right,.slide.active.enter-up,.slide.active.enter-zoom{animation:none!important}
+.slide.active>.eyebrow,.slide.active>.section-title,.slide.active>.title,.slide.active>.lead,.slide.active>.subtitle,.slide.active>.grid2,.slide.active>.grid3,.slide.active>.grid4,.slide.active>.split,.slide.active>.model-wrap,.slide.active>.timeline,.slide.active>.types,.slide.active>.compare,.slide.active>.note,.slide.active>.card,.slide.active>.quiz,.slide.active>.visual,.slide.active>.references,.slide.active>.footerline,.slide.active .card,.slide.active .step,.slide.active .fact,.slide.active .type-card,.slide.active .q{animation:none!important}
+.visual:after,.model:after{display:none!important}
+.hero:before{animation:none!important}
+.hero-copy .eyebrow,.hero-copy .title,.hero-copy .subtitle,.hero-copy .hero-kicker,.hero-copy .cta,.hero-copy .hint,.hero-art{animation:none!important;filter:none!important}
+.hero-copy .title{text-shadow:none}
+.cta:after{animation:none!important}
+.meteor{filter:none}
+@media(max-width:800px){
+ .hero-art .orbit-ring,.hero-earth-orbit{width:260px;height:260px}
+ .hero-art .sun-halo{width:150px}
+ .hero-earth{width:52px}
+}
+@media(prefers-reduced-motion:reduce){.hero-earth-orbit,.hero-moon-orbit{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -175,7 +207,7 @@
 <main class="slides" id="slides">
 <section class="slide hero active" data-title="Mở đầu">
 <div class="hero-copy"><div class="eyebrow">Một hành trình qua vũ trụ và đại dương</div><h1 class="title" style="margin-top:20px">KHI VŨ TRỤ<br><span class="accent">KHIẾN TRÁI ĐẤT</span><br>ĐỔI THAY</h1><p class="subtitle" style="margin-top:20px">Nhật thực · Nguyệt thực · Thủy triều</p><div class="hero-kicker">CHUYÊN ĐỀ 6 — VẬT LÍ 10</div><button class="cta" data-next>Bắt đầu khám phá <span aria-hidden="true">→</span></button><div class="hint">Dùng phím ← → để chuyển trang · Nhấn F để toàn màn hình</div></div>
-<div class="hero-art" aria-label="Minh họa Mặt Trời, Trái Đất và Mặt Trăng"><div class="sun-halo"></div><div class="orbit-ring"></div><div class="hero-moon"></div><div class="hero-earth"></div></div>
+<div class="hero-art" aria-label="Mô hình Trái Đất chuyển động quanh Mặt Trời"><div class="sun-halo" aria-label="Mặt Trời"></div><div class="orbit-ring" aria-hidden="true"></div><div class="hero-earth-orbit"><div class="hero-earth" aria-label="Trái Đất"><div class="hero-moon-orbit"><i class="hero-moon" aria-label="Mặt Trăng"></i></div></div></div><span class="hero-orbit-label">QUỸ ĐẠO TRÁI ĐẤT</span></div>
 </section>
 <section class="slide" data-title="Câu hỏi mở đầu">
 <div class="eyebrow">01 / Khởi động</div><h2 class="section-title">Ba hiện tượng — <span class="gold">một mối liên hệ?</span></h2><p class="lead">Vì sao Mặt Trời đôi khi bị che khuất giữa ban ngày? Vì sao Mặt Trăng có thể chuyển đỏ? Và điều gì khiến mực nước biển lên xuống đều đặn?</p>
@@ -394,7 +426,7 @@ const pointerGlow=document.querySelector('.space-pointer-glow');document.getElem
 const tideWater=document.getElementById('tideWater'),tideMoon=document.getElementById('tideMoon'),tideMoonName=document.getElementById('tideMoonName'),tidePhaseLabel=document.getElementById('tidePhaseLabel'),tideDiagramNote=document.getElementById('tideDiagramNote'),tideSimInfo=document.getElementById('tideSimInfo');
 function setTide(mode){const spring=mode==='spring';tideWater.setAttribute('rx',spring?'92':'139');tideWater.setAttribute('ry',spring?'178':'108');tideWater.setAttribute('opacity',spring?'.3':'.22');tideMoon.setAttribute('cx',spring?'260':'455');tideMoon.setAttribute('cy',spring?'40':'165');tideMoonName.setAttribute('x',spring?'260':'455');tideMoonName.setAttribute('y',spring?'13':'207');tideMoonName.textContent=spring?'MẶT TRĂNG':'MẶT TRĂNG';tidePhaseLabel.textContent=spring?'Trăng non / trăng tròn · Triều cường':'Thượng huyền / hạ huyền · Triều kém';tideDiagramNote.textContent=spring?'Biên độ triều lớn hơn':'Biên độ triều nhỏ hơn';tideSimInfo.textContent=spring?'Mặt Trời – Trái Đất – Mặt Trăng gần thẳng hàng. Tác động gây triều kết hợp, làm biên độ triều lớn hơn: nước lên cao hơn và xuống thấp hơn.':'Mặt Trăng và Mặt Trời tạo góc gần vuông khi nhìn từ Trái Đất. Tác động gây triều phần nào triệt giảm nhau, nên chênh lệch giữa lúc nước lên và xuống nhỏ hơn.';document.querySelectorAll('[data-tide]').forEach(b=>b.classList.toggle('active',b.dataset.tide===mode))}
 document.querySelectorAll('[data-tide]').forEach(b=>b.addEventListener('click',()=>setTide(b.dataset.tide)));setTide('spring');
-let lastSpark=0;document.getElementById('deck').addEventListener('pointermove',e=>{const now=Date.now();if(now-lastSpark<95)return;lastSpark=now;const r=e.currentTarget.getBoundingClientRect(),spark=document.createElement('i');spark.className='pointer-spark';spark.style.left=(e.clientX-r.left)+'px';spark.style.top=(e.clientY-r.top)+'px';e.currentTarget.appendChild(spark);setTimeout(()=>spark.remove(),850)});
+
 
 })();
 </script>
