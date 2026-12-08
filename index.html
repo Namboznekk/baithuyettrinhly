@@ -91,9 +91,9 @@
 
 /* Interactive real-photo moments */
 .photo-experience{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:2px}
-.photo-tile{position:relative;display:block;width:100%;min-height:190px;height:clamp(190px,27vh,285px);overflow:hidden;padding:0;border:1px solid #ffffff35;border-radius:20px;background:#07111f;text-align:left;color:var(--ink);isolation:isolate;box-shadow:0 18px 55px #0006;cursor:pointer}
-.photo-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s;filter:saturate(.94) brightness(.78)}
-.photo-tile:hover img,.photo-tile[aria-expanded="true"] img{transform:scale(1.07);filter:saturate(1.12) brightness(.92)}
+.photo-tile{position:relative;display:block;width:100%;min-height:220px;height:clamp(220px,34vh,350px);overflow:hidden;padding:0;border:1px solid #ffffff35;border-radius:20px;background:#07111f;text-align:left;color:var(--ink);isolation:isolate;box-shadow:0 18px 55px #0006;cursor:pointer}
+.photo-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#020914;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s;filter:saturate(1.08) brightness(.98)}
+.photo-tile:hover img,.photo-tile[aria-expanded="true"] img{transform:scale(1.035);filter:saturate(1.2) brightness(1.08)}
 .photo-tile:after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(transparent,#030914e8);z-index:0}
 .photo-hint{position:absolute;z-index:1;top:13px;left:15px;padding:7px 10px;border:1px solid #ffffff55;border-radius:999px;background:#07111fa8;backdrop-filter:blur(8px);font:10px 'DM Mono';letter-spacing:.1em;color:#fff}
 .photo-caption{position:absolute;z-index:1;left:18px;right:58px;bottom:16px;display:grid;gap:4px}.photo-caption b{font-size:clamp(15px,1.7vw,20px)}.photo-caption small{font-size:12px;line-height:1.45;color:#d8e2ee}
@@ -122,7 +122,7 @@
 .sun-rays{transform-origin:380px 215px;animation:sunRaySpin 24s linear infinite}
 .earth-surface-spin{transform-origin:0 0;animation:earthSpin 9s linear infinite}
 .moon-orbit-spin{transform-origin:0 0;animation:moonSpin 8s linear infinite}
-.sun-core{cursor:pointer;transform-origin:380px 215px;animation:sunPulse 4s ease-in-out infinite}
+.sun-core{cursor:pointer;transform-origin:380px 215px;animation:sunPulse 4s ease-in-out infinite}.sun-core:hover,.sun-core.selected{filter:drop-shadow(0 0 22px #ffd27a)}#earthBody,#moonBody{cursor:pointer;transition:filter .25s}#earthBody:hover,#earthBody.selected,#moonBody:hover,#moonBody.selected{filter:drop-shadow(0 0 12px #9beaff)}
 .sun-core:focus{outline:none;filter:drop-shadow(0 0 16px #ffd27a)}
 .system-label{position:absolute;left:16px;bottom:12px;padding:7px 11px;border-radius:999px;background:#06101dc9;border:1px solid #ffffff25;color:#d7e8f3;font:10px 'DM Mono',monospace;backdrop-filter:blur(8px)}
 .solar-system-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -197,8 +197,8 @@
         <g transform="translate(260 0)">
           <circle r="49" fill="#42a9dc" opacity=".13"/>
           <circle r="38" fill="none" stroke="#bceefa" stroke-opacity=".65" stroke-dasharray="3 5"/>
-          <g id="moonOrbit" class="moon-orbit-spin"><circle r="57" fill="none" stroke="#dce8f5" stroke-opacity=".45" stroke-dasharray="3 6"/><circle cx="57" cy="0" r="8" fill="url(#systemMoon)" stroke="#fff" stroke-opacity=".7"><title>Mặt Trăng</title></circle></g>
-          <circle r="31" fill="url(#systemEarth)"/>
+          <g id="moonOrbit" class="moon-orbit-spin"><circle r="57" fill="none" stroke="#dce8f5" stroke-opacity=".45" stroke-dasharray="3 6"/><circle id="moonBody" cx="57" cy="0" r="8" fill="url(#systemMoon)" stroke="#fff" stroke-opacity=".7" tabindex="0" role="button"><title>Mặt Trăng</title></circle></g>
+          <circle id="earthBody" r="31" fill="url(#systemEarth)"/>
           <g class="earth-surface-spin" clip-path="url(#earthClip)" fill="#73c58a">
             <path d="M-31-18l12-10 17 4 5 10-8 8-2 12-12 5-9-9-8-3zM4-3l12-8 14 8 5 14-11 7-3 15-13-4-5-14zM-4 24l9 4 3 11-9 7-8-9z"/>
             <path d="M-48-35Q0-53 48-35" fill="none" stroke="#d9ffff" stroke-opacity=".55" stroke-width="3"/>
@@ -336,6 +336,11 @@ function renderSystem(){const a=Number(systemAngle.value);systemDegrees=a;earthO
 function stopSystem(){if(systemTimer)clearInterval(systemTimer);systemTimer=null;systemPlay.textContent='▶ Bắt đầu chuyển động'}
 systemAngle.addEventListener('input',()=>{renderSystem()});systemSpeed.addEventListener('input',()=>{systemSpeedValue.textContent=systemSpeed.value+'×';if(systemTimer){stopSystem();startSystem()}});function startSystem(){if(systemTimer)return;systemPlay.textContent='Ⅱ Tạm dừng';systemTimer=setInterval(()=>{systemAngle.value=(Number(systemAngle.value)+Number(systemSpeed.value))%360;renderSystem()},80)}
 systemPlay.addEventListener('click',()=>{if(systemTimer)stopSystem();else startSystem()});systemReset.addEventListener('click',()=>{stopSystem();systemAngle.value=0;systemSpeed.value=2;systemSpeedValue.textContent='2×';renderSystem()});renderSystem();
+
+document.querySelector('.sun-core')?.addEventListener('click',()=>{document.querySelectorAll('.solar-system-svg .selected').forEach(n=>n.classList.remove('selected'));document.querySelector('.sun-core').classList.add('selected');systemInfo.textContent='Mặt Trời là ngôi sao ở trung tâm Hệ Mặt Trời. Lực hấp dẫn của Mặt Trời giữ các hành tinh, trong đó có Trái Đất, chuyển động trên quỹ đạo.'});
+document.getElementById('earthBody')?.addEventListener('click',()=>{document.querySelectorAll('.solar-system-svg .selected').forEach(n=>n.classList.remove('selected'));document.getElementById('earthBody').classList.add('selected');systemInfo.textContent='Trái Đất vừa tự quay quanh trục (tạo ra ngày và đêm), vừa chuyển động quanh Mặt Trời (một vòng khoảng 365,25 ngày). Mặt Trăng là vệ tinh tự nhiên của Trái Đất.'});
+document.getElementById('moonBody')?.addEventListener('click',()=>{document.querySelectorAll('.solar-system-svg .selected').forEach(n=>n.classList.remove('selected'));document.getElementById('moonBody').classList.add('selected');systemInfo.textContent='Mặt Trăng chuyển động quanh Trái Đất. Một vòng quỹ đạo so với các sao nền mất khoảng 27,3 ngày; chu kì pha trăng khoảng 29,5 ngày.'});
+
 const pointerGlow=document.querySelector('.space-pointer-glow');document.getElementById('deck').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();pointerGlow.style.setProperty('--pointer-x',(e.clientX-r.left)+'px');pointerGlow.style.setProperty('--pointer-y',(e.clientY-r.top)+'px')});
 
 })();
